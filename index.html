@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mobilab Clinical Data Validator V5</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">⬡</span>
+        <span class="logo-text">Mobilab<strong>Lens</strong></span>
+      </div>
+      <p class="tagline">Clinical Data Validator V5</p>
+    </div>
+    <div class="header-glow"></div>
+  </header>
+
+  <main>
+
+    <!-- STEP 1 – UPLOAD -->
+    <section class="card upload-card" id="uploadSection">
+      <div class="step-badge">01</div>
+      <h2>Upload Data File</h2>
+      <p class="card-sub">Accepts <code>.xlsx</code> or <code>.csv</code> — all processing happens in your browser. Column headers are auto-detected.</p>
+      <div class="drop-zone" id="dropZone">
+        <div class="drop-icon">📂</div>
+        <p class="drop-primary">Drag &amp; drop your file here</p>
+        <p class="drop-or">— or —</p>
+        <label class="btn btn-outline" for="fileInput">Browse File</label>
+        <input type="file" id="fileInput" accept=".xlsx,.csv" hidden />
+        <p class="file-name" id="fileName">No file selected</p>
+      </div>
+    </section>
+
+    <!-- STEP 2 – RAW PREVIEW -->
+    <section class="card" id="rawSection" style="display:none">
+      <div class="step-badge">02</div>
+      <h2>Raw Data Preview</h2>
+      <p class="card-sub">Showing first 10 rows · <span id="colMapInfo"></span></p>
+      <div class="table-scroll" id="rawTableWrap"></div>
+      <div class="card-actions">
+        <button class="btn btn-primary" id="processBtn">⚡ Validate &amp; Process Data</button>
+      </div>
+    </section>
+
+    <!-- STEP 3 – ERRORS -->
+    <section class="card card-warn" id="errorSection" style="display:none">
+      <div class="step-badge step-badge--warn">!</div>
+      <h2>Validation Warnings</h2>
+      <ul id="errorList"></ul>
+    </section>
+
+    <!-- STEP 4 – PROCESSED RESULTS (tabbed) -->
+    <section class="card" id="processedSection" style="display:none">
+      <div class="step-badge step-badge--ok">03</div>
+      <h2>Processed Results</h2>
+      <p class="card-sub" id="processedCount"></p>
+
+      <div class="tab-bar">
+        <button class="tab-btn active" data-tab="mainTab">📋 Main Results</button>
+        <button class="tab-btn" data-tab="derivedTab">🧪 Derived Parameters</button>
+      </div>
+
+      <div class="tab-panel active" id="mainTab">
+        <div class="table-scroll" id="processedTableWrap"></div>
+      </div>
+
+      <div class="tab-panel" id="derivedTab">
+        <p class="card-sub" style="margin-top:12px" id="derivedCount"></p>
+        <div class="table-scroll" id="derivedTableWrap"></div>
+      </div>
+
+      <div class="card-actions">
+        <button class="btn btn-success" id="exportBtn">⬇ Export to Excel (both sheets)</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>LabLens · Client-side only · No data leaves your browser</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
